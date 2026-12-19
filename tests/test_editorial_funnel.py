@@ -1,0 +1,124 @@
+from __future__ import annotations
+
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+from xml.etree import ElementTree
+
+
+ROOT = Path(__file__).resolve().parents[1]
+INSIGHTS = ROOT / "insights"
+PAGES = [
+    INSIGHTS / "index.html",
+    INSIGHTS / "custom-ai-engineering.html",
+    INSIGHTS / "business-memory-rag.html",
+    INSIGHTS / "secure-compliant-ai.html",
+    INSIGHTS / "local-vs-cloud-ai.html",
+    INSIGHTS / "stella-cordis-synth.html",
+]
+
+
+class PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: list[str] = []
+        self.canonical: list[str] = []
+        self.h1_count = 0
+        self.ids: set[str] = set()
+        self.schema: list[dict] = []
+        self._schema_text: list[str] | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.add(values["id"] or "")
+        if tag == "a" and values.get("href"):
+            self.links.append(values["href"])
+        if tag == "link" and values.get("rel") == "canonical":
+            self.canonical.append(values.get("href") or "")
+        if tag == "h1":
+            self.h1_count += 1
+        if tag == "script" and values.get("type") == "application/ld+json":
+            self._schema_text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._schema_text is not None:
+            self._schema_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self._schema_text is not None:
+            self.schema.append(json.loads("".join(self._schema_text)))
+            self._schema_text = None
+
+
+def test_editorial_pages_have_unique_canonicals_and_valid_local_links() -> None:
+    canonicals: set[str] = set()
+    for path in PAGES:
+        parser = PageParser()
+        parser.feed(path.read_text())
+        assert parser.h1_count == 1, path
+        assert len(parser.canonical) == 1, path
+        canonical = parser.canonical[0]
+        assert canonical.startswith("https://renaissancefieldlite.com/insights/"), path
+        assert canonical not in canonicals, path
+        canonicals.add(canonical)
+        for href in parser.links:
+            parsed = urlsplit(href)
+            if parsed.scheme or href.startswith("#"):
+                continue
+            target = (path.parent / unquote(parsed.path)).resolve()
+            if target.is_dir():
+                target /= "index.html"
+            assert target.is_file(), (path, href)
+            if parsed.fragment:
+                target_parser = PageParser()
+                target_parser.feed(target.read_text())
+                assert parsed.fragment in target_parser.ids, (path, href)
+
+
+def test_articles_have_matching_schema_and_working_destinations() -> None:
+    for path in PAGES[1:]:
+        parser = PageParser()
+        parser.feed(path.read_text())
+        assert len(parser.schema) == 1, path
+        assert parser.schema[0]["@type"] == "Article"
+        assert parser.schema[0]["mainEntityOfPage"] == parser.canonical[0]
+        if path.name != "stella-cordis-synth.html":
+            assert "../enterprise.html#message-us" in parser.links
+            assert any(link.startswith("../enterprise.html#") for link in parser.links)
+        else:
+            assert "../stella-cordis.html" in parser.links
+    assert 'href="insights/"' in (ROOT / "enterprise.html").read_text()
+    assert 'href="insights/stella-cordis-synth.html"' in (ROOT / "stella-cordis.html").read_text()
+    hub = (INSIGHTS / "index.html").read_text()
+    for path in PAGES[1:]:
+        assert f'href="{path.name}"' in hub
+
+
+def test_sitemap_lists_only_local_canonical_pages() -> None:
+    tree = ElementTree.parse(ROOT / "sitemap.xml")
+    locs = [node.text for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert len(locs) == len(set(locs))
+    for url in locs:
+        parsed = urlsplit(url or "")
+        assert parsed.scheme == "https" and parsed.netloc == "renaissancefieldlite.com"
+        path = ROOT / parsed.path.lstrip("/")
+        if path.is_dir():
+            path /= "index.html"
+        assert path.is_file(), url
+    for page in PAGES:
+        parser = PageParser()
+        parser.feed(page.read_text())
+        assert parser.canonical[0] in locs
+
+
+def test_copy_avoids_unverified_claims_and_preserves_live_form() -> None:
+    copy = " ".join(page.read_text().lower() for page in PAGES)
+    assert "rfl is certified" not in copy
+    assert "guaranteed compliant" not in copy
+    assert "guaranteed savings" not in copy
+    assert "guaranteed ranking" not in copy
+    enterprise = (ROOT / "enterprise.html").read_text()
+    assert '<button type="submit">Send private inquiry</button>' in enterprise
+    assert 'data-inquiry-endpoint="https://rfl-site-inquiry.uncle-sams-treasures-storefront.workers.dev/v1/inquiries"' in enterprise

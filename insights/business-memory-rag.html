@@ -1,0 +1,73 @@
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="theme-color" content="#050607">
+      <title>AI Memory, RAG &amp; Databases for Business | RFL</title>
+      <meta name="description" content="Can AI search business files and databases without guessing or leaking data? A plain-English guide to RAG, memory, permissions, and a useful pilot.">
+      <link rel="canonical" href="https://renaissancefieldlite.com/insights/business-memory-rag.html">
+      <meta property="og:type" content="article">
+      <meta property="og:title" content="Can AI use your business database and remember the right things?">
+      <meta property="og:description" content="Can AI search business files and databases without guessing or leaking data? A plain-English guide to RAG, memory, permissions, and a useful pilot.">
+      <meta property="og:url" content="https://renaissancefieldlite.com/insights/business-memory-rag.html">
+      <link rel="stylesheet" href="insights.css">
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Can AI use your business database and remember the right things?", "description": "Can AI search business files and databases without guessing or leaking data? A plain-English guide to RAG, memory, permissions, and a useful pilot.", "author": {"@type": "Organization", "name": "Renaissance Field Lite", "url": "https://renaissancefieldlite.com/"}, "publisher": {"@type": "Organization", "name": "Renaissance Field Lite", "url": "https://renaissancefieldlite.com/"}, "mainEntityOfPage": "https://renaissancefieldlite.com/insights/business-memory-rag.html"}</script>
+    </head>
+    <body>
+      <a class="skip" href="#main">Skip to article</a>
+      <div class="shell">
+        <header class="nav">
+          <a class="brand" href="../enter.html">Renaissance Field Lite</a>
+          <nav aria-label="Main navigation"><a href="index.html">Insights</a><a href="../enterprise.html">Enterprise</a><a href="mailto:info@renaissancefieldlite.com?subject=AI%20engineering%20inquiry">Contact</a></nav>
+        </header>
+        <div class="breadcrumbs"><a href="index.html">Insights</a> / Memory, RAG and databases</div>
+        <main id="main">
+          <section class="hero">
+            <p class="eyebrow">Business knowledge / Memory + RAG</p>
+            <h1>Can AI use your business database and remember the right things?</h1>
+            <p class="lead">Your team should not have to ask the same question in five systems. But connecting AI to company data is not the same as giving it unlimited access. The right design separates live records, document search, and the small amount of context worth remembering.</p>
+            <p class="article-meta">By Renaissance Field Lite · Guide for business owners</p>
+          </section>
+          <div class="article-wrap">
+            <article class="article">
+    <aside><p><strong>Short answer:</strong> a database stores current records; retrieval-augmented generation (RAG) finds relevant source material for a question; memory carries selected context forward. They solve different problems and need different permission rules.</p></aside>
+<h2>“Our information is everywhere.” What should connect first?</h2>
+<p>Start by listing the places staff already trust: a CRM, service platform, project database, shared files, policy library, or training manuals. For each source, name its owner, update cadence, and who is allowed to read it. If two systems disagree, decide which one wins before an AI assistant answers on behalf of the business.</p>
+<p>RFL’s <a href="../enterprise.html#ai-workflows">connected workflow services</a> cover the handoff between existing tools; <a href="../enterprise.html#custom-ai-software">custom business software and databases</a> address gaps when there is no reliable foundation to connect.</p>
+<h2>Do you need a database, RAG, or AI memory?</h2>
+<ul>
+  <li><strong>Use a live database lookup</strong> for current facts such as job status, account owner, or inventory. A copied document is the wrong source when the record changes daily.</li>
+  <li><strong>Use RAG</strong> for longer documents such as manuals, contracts, and procedures. The system retrieves a relevant passage, then builds an answer around that passage with a link or identifier the person can inspect.</li>
+  <li><strong>Use bounded memory</strong> for context the workflow needs later, such as a reviewed preference or an open case status. A complete chat transcript is not automatically a good or authorized memory.</li>
+</ul>
+<p>These choices can coexist. A service assistant might look up a current work order, retrieve the relevant manual section, and remember only the unresolved issue for the next handoff. It should not treat an old conversation as a substitute for the current work order.</p>
+<h2>How do you stop the assistant from showing the wrong records?</h2>
+<p>Apply the employee’s or customer’s access rights <em>before</em> information reaches the model. A search result the requester cannot open directly should not be slipped into an AI answer. Keep source identity and version visible; set rules for deletion, retention, and correction of saved memory. These are application controls, not instructions you can safely leave to a prompt.</p>
+<p>RAG is not a promise that every answer is true. The original <a href="https://arxiv.org/abs/2005.11401">retrieval-augmented generation research</a> describes combining a model with retrieved knowledge; the business still has to test whether the right source was found and whether the answer stayed supported by it.</p>
+<h2>What should a business-owner pilot test?</h2>
+<ol>
+  <li>Questions staff actually ask, using records they are allowed to see.</li>
+  <li>A question whose answer changed recently: does the current source win?</li>
+  <li>Two documents that disagree: does the system show the conflict?</li>
+  <li>A question with no source: does it say it does not know?</li>
+  <li>A request for another customer’s or employee’s record: is access denied?</li>
+  <li>A correction to saved context: can the owner see, change, or remove the memory?</li>
+</ol>
+<p>Keep those questions as a regression set when the database, documents, model, or permissions change. Measure time-to-answer and correction work, not just how fluent the response sounds.</p>
+<h2>Will this require a vector database?</h2>
+<p>Not necessarily. A structured database query, keyword search, or combination may fit the source better. A vector index can help with semantic document matching, but it adds indexing, freshness, and access-control work. Choose it because it improves the measured task, not because “AI memory” appears in a sales deck.</p>
+<div class="cta"><h2>Make company knowledge usable without losing its boundaries.</h2><p>Tell us which records your people cannot find, who is allowed to see them, and what answer needs to be current. We can scope a source-grounded first build and the tests that would make it trustworthy.</p><a class="button" href="../enterprise.html#message-us">Discuss memory, RAG and databases</a><a class="button secondary" href="mailto:info@renaissancefieldlite.com?subject=Business%20AI%20memory%20and%20RAG">Email instead</a></div>
+            </article>
+            <aside class="rail"><strong>Related guides and services</strong>
+            <a href="custom-ai-engineering.html">Small-business AI solutions</a>
+        <a href="secure-compliant-ai.html">Protect company data</a>
+        <a href="local-vs-cloud-ai.html">Where should the system run?</a>
+              <a href="../enterprise.html#services">All enterprise services</a>
+            </aside>
+          </div>
+        </main>
+        <footer>Renaissance Field Lite · <a href="index.html">All insights</a> · <a href="../enterprise.html#message-us">Talk to our team</a></footer>
+      </div>
+    </body>
+    </html>

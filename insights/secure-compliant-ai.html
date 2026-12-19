@@ -1,0 +1,68 @@
+    <!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="theme-color" content="#050607">
+      <title>Secure AI for Business: Cybersecurity &amp; Compliance | RFL</title>
+      <meta name="description" content="What should an owner check before staff use AI with company data? A security and compliance checklist for access, vendors, testing, and evidence.">
+      <link rel="canonical" href="https://renaissancefieldlite.com/insights/secure-compliant-ai.html">
+      <meta property="og:type" content="article">
+      <meta property="og:title" content="Secure AI for business: what should you check before launch?">
+      <meta property="og:description" content="What should an owner check before staff use AI with company data? A security and compliance checklist for access, vendors, testing, and evidence.">
+      <meta property="og:url" content="https://renaissancefieldlite.com/insights/secure-compliant-ai.html">
+      <link rel="stylesheet" href="insights.css">
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Secure AI for business: what should you check before launch?", "description": "What should an owner check before staff use AI with company data? A security and compliance checklist for access, vendors, testing, and evidence.", "author": {"@type": "Organization", "name": "Renaissance Field Lite", "url": "https://renaissancefieldlite.com/"}, "publisher": {"@type": "Organization", "name": "Renaissance Field Lite", "url": "https://renaissancefieldlite.com/"}, "mainEntityOfPage": "https://renaissancefieldlite.com/insights/secure-compliant-ai.html"}</script>
+    </head>
+    <body>
+      <a class="skip" href="#main">Skip to article</a>
+      <div class="shell">
+        <header class="nav">
+          <a class="brand" href="../enter.html">Renaissance Field Lite</a>
+          <nav aria-label="Main navigation"><a href="index.html">Insights</a><a href="../enterprise.html">Enterprise</a><a href="mailto:info@renaissancefieldlite.com?subject=AI%20engineering%20inquiry">Contact</a></nav>
+        </header>
+        <div class="breadcrumbs"><a href="index.html">Insights</a> / Secure business AI</div>
+        <main id="main">
+          <section class="hero">
+            <p class="eyebrow">Business AI / Security + compliance</p>
+            <h1>Secure AI for business: what should you check before launch?</h1>
+            <p class="lead">An AI tool can answer beautifully and still expose a customer record, take an action without approval, or leave you unable to explain what happened. Security-conscious AI starts with the data path and the people who own the risk.</p>
+            <p class="article-meta">By Renaissance Field Lite · Guide for business owners</p>
+          </section>
+          <div class="article-wrap">
+            <article class="article">
+    <aside><p><strong>Short answer:</strong> “compliant AI” is not a universal setting or badge. Map your actual legal, contractual, and internal requirements to controls, test those controls, and keep evidence of what the deployed system does.</p></aside>
+<h2>Where does your business data go?</h2>
+<p>Before selecting a model, list the information it would receive: customer messages, employee records, manuals, financial documents, or operational data. Ask where each item is stored, whether it is sent to a vendor, what gets logged, how long copies remain, and who can delete them. Include backups and support access. A “private” label is not an answer to those questions.</p>
+<p>RFL’s <a href="../enterprise.html#private-ai-infrastructure">cloud, private and hardware services</a> start from the data boundary; the <a href="local-vs-cloud-ai.html">local-versus-cloud guide</a> helps owners choose an operating location without pretending one location is automatically safe.</p>
+<h2>Who may read, write, or approve?</h2>
+<p>Give the assistant the narrowest access needed for its job. Reading a manual is different from changing a customer record or sending a message. A model’s own promise to “be careful” is not a permission system. Put identity checks and action approvals in the software around it, with a human review point for consequential actions.</p>
+<p>If the assistant searches company knowledge, it must honor the same access rules that apply to a person opening the underlying file. The <a href="business-memory-rag.html">memory and RAG guide</a> explains why retrieval and saved context need separate controls.</p>
+<h2>What can go wrong even when the user is legitimate?</h2>
+<p>A document, web page, or tool result can contain instructions aimed at the assistant rather than the employee. This is called <em>prompt injection</em>. It matters because the malicious text may arrive inside material the assistant was supposed to summarize. Test the system with untrusted content and make sure privileged actions are controlled outside the model. Also test for accidental disclosure, wrong-record answers, and output that a downstream system might execute or publish.</p>
+<p>The <a href="https://genai.owasp.org/llm-top-10/">OWASP LLM risk list</a> is a practical threat checklist, not a certification. Its risk categories help turn “is it secure?” into specific tests.</p>
+<h2>How should compliance claims be made?</h2>
+<ol>
+  <li>Have the right business owner and adviser identify the requirements that actually apply.</li>
+  <li>Map each requirement to a control, an owner, and a piece of evidence.</li>
+  <li>Test authorized, unauthorized, missing-data, and failure cases with real, permission-safe material.</li>
+  <li>Document how incidents, changes, vendor updates, and shutdowns will be handled.</li>
+  <li>Describe only the controls that have been implemented and checked—never imply a blanket certification.</li>
+</ol>
+<p><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST’s AI Risk Management Framework</a>, the <a href="https://www.nist.gov/cyberframework">NIST Cybersecurity Framework 2.0</a>, and the <a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST Generative AI Profile</a> can organize the review. They do not replace the customer’s own obligations or an assessment of the deployed system.</p>
+<h2>What should you ask an AI vendor?</h2>
+<p>Ask them to show a data-flow map, a permissions test, a wrong-answer case, a prompt-injection test, retention settings, incident ownership, and a rollback path. If the first answer is only “our model is secure,” the system boundary is still missing.</p>
+<div class="cta"><h2>Bring your data boundary and requirements to the first conversation.</h2><p>RFL can scope the workflow, security controls, deployment choice, and evidence your business would need before using the system with real data.</p><a class="button" href="../enterprise.html#message-us">Discuss security-conscious AI</a><a class="button secondary" href="mailto:info@renaissancefieldlite.com?subject=Secure%20AI%20architecture">Email instead</a></div>
+            </article>
+            <aside class="rail"><strong>Related guides and services</strong>
+            <a href="business-memory-rag.html">Protect AI memory and retrieval</a>
+        <a href="local-vs-cloud-ai.html">Local equipment or cloud AI?</a>
+        <a href="custom-ai-engineering.html">Scope the first business workflow</a>
+              <a href="../enterprise.html#services">All enterprise services</a>
+            </aside>
+          </div>
+        </main>
+        <footer>Renaissance Field Lite · <a href="index.html">All insights</a> · <a href="../enterprise.html#message-us">Talk to our team</a></footer>
+      </div>
+    </body>
+    </html>
