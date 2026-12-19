@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://renaissancefieldlite.com/enterprise.html" />
     <title>Enterprise — Renaissance Field Lite</title>
     <link rel="stylesheet" href="landing.css?rev=one-form-booking-1" />
-    <script src="landing.js?rev=one-form-booking-1" defer></script>
+    <script src="landing.js?rev=site-inquiry-mail-1" defer></script>
 </head>
 <body class="gateway-page enterprise-page">
     <a class="skip-link" href="#enterprise">Skip to enterprise services</a>
@@ -323,8 +323,8 @@
                     <div>
                         <h3>Tell us what needs to work better.</h3>
                         <p>
-                            Give us the useful context. Our AI Freedom places the inquiry in our private
-                            Sales workspace and sends one confirmation through the reply method you choose.
+                            Give us the useful context. This form sends your message to our RFL inbox
+                            so a person can review it and follow up.
                         </p>
                     </div>
                 </div>
@@ -332,14 +332,10 @@
                 <form
                     class="enterprise-inquiry-form"
                     data-enterprise-inquiry
-                    data-inquiry-endpoint=""
+                    data-inquiry-endpoint="https://rfl-site-inquiry.uncle-sams-treasures-storefront.workers.dev/v1/inquiries"
                     novalidate
                 >
-                    <input type="hidden" name="source_page" value="https://renaissancefieldlite.com/enterprise.html" />
-                    <input type="hidden" name="submission_id" value="" />
-                    <input type="hidden" name="submitted_at" value="" />
                     <input name="contact_consent" type="hidden" value="yes" />
-                    <input type="hidden" name="consent_version" value="inquiry-response-v1" />
                     <label class="enterprise-inquiry-honeypot" aria-hidden="true">
                         Leave this field empty
                         <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
@@ -360,7 +356,7 @@
                         </label>
                         <label>
                             <span>Phone</span>
-                            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="80" required />
+                            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="80" />
                         </label>
                         <label>
                             <span>Preferred reply</span>
@@ -381,8 +377,8 @@
                     <div class="enterprise-inquiry-submit">
                         <p>
                             <span class="enterprise-inquiry-disclosure">
-                                Submitting this inquiry asks Renaissance Field Lite to reply through your selected channel.
-                                Inquiry response only. No marketing list. One confirmation is sent through your selected channel.
+                                Submitting this inquiry asks Renaissance Field Lite to contact you about this request
+                                through your selected channel. Inquiry response only. No marketing list.
                             </span>
                             <span class="enterprise-inquiry-direct">
                                 Prefer email? <a href="mailto:info@renaissancefieldlite.com?subject=Enterprise%20AI%20inquiry">Email us directly at info@renaissancefieldlite.com.</a>
@@ -392,19 +388,11 @@
                                 If no text app opens, use (719) 200-3618.
                             </span>
                         </p>
-                        <button type="submit" disabled>Send private inquiry</button>
+                        <button type="submit">Send private inquiry</button>
                     </div>
                     <p class="enterprise-inquiry-status" data-enterprise-inquiry-status aria-live="polite">
-                        Our private RFL intake connection is being finalized. Direct email remains available.
+                        Ready to send your inquiry to the RFL inbox.
                     </p>
-                    <a
-                        class="enterprise-inquiry-booking"
-                        data-enterprise-booking
-                        href="https://cal.com/dean-patterson-xraeye"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        hidden
-                    >Choose a time for your Voice call <span aria-hidden="true">↗</span></a>
                 </form>
             </div>
         </section>
