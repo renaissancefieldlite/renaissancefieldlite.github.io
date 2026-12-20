@@ -122,3 +122,12 @@ def test_copy_avoids_unverified_claims_and_preserves_live_form() -> None:
     enterprise = (ROOT / "enterprise.html").read_text()
     assert '<button type="submit">Send private inquiry</button>' in enterprise
     assert 'data-inquiry-endpoint="https://rfl-site-inquiry.uncle-sams-treasures-storefront.workers.dev/v1/inquiries"' in enterprise
+
+
+def test_stella_article_names_ai_assisted_engineering_without_confusing_the_instrument() -> None:
+    article = (INSIGHTS / "stella-cordis-synth.html").read_text()
+    hub = (INSIGHTS / "index.html").read_text()
+    assert "How an AI-native company engineered a lush synth using AI" in article
+    assert "AI assisted the engineering process; musicians play and shape the sound in the plugin." in article
+    assert 'href="../enterprise.html#services"' in article
+    assert "How an AI-native engineering company used AI to build a lush, chord-first polyphonic synth." in hub
