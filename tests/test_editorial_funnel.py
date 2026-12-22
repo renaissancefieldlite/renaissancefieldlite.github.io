@@ -141,3 +141,7 @@ def test_short_insightshub_url_points_to_one_canonical_hub() -> None:
     sitemap = (ROOT / "sitemap.xml").read_text()
     assert "https://renaissancefieldlite.com/insights/" in sitemap
     assert "https://renaissancefieldlite.com/insightshub/" not in sitemap
+
+
+def test_robots_file_advertises_sitemap_without_new_bot_policy() -> None:
+    assert (ROOT / "robots.txt").read_text() == "Sitemap: https://renaissancefieldlite.com/sitemap.xml\n"
