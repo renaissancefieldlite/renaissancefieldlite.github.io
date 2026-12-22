@@ -131,3 +131,13 @@ def test_stella_article_names_ai_assisted_engineering_without_confusing_the_inst
     assert "AI assisted the engineering process; musicians play and shape the sound in the plugin." in article
     assert 'href="../enterprise.html#services"' in article
     assert "How an AI-native engineering company used AI to build a lush, chord-first polyphonic synth." in hub
+
+
+def test_short_insightshub_url_points_to_one_canonical_hub() -> None:
+    alias = (ROOT / "insightshub" / "index.html").read_text()
+    assert 'content="0; url=https://renaissancefieldlite.com/insights/"' in alias
+    assert 'href="https://renaissancefieldlite.com/insights/"' in alias
+    assert 'name="robots" content="noindex,follow"' in alias
+    sitemap = (ROOT / "sitemap.xml").read_text()
+    assert "https://renaissancefieldlite.com/insights/" in sitemap
+    assert "https://renaissancefieldlite.com/insightshub/" not in sitemap
