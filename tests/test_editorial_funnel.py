@@ -112,6 +112,27 @@ def test_sitemap_lists_only_local_canonical_pages() -> None:
         parser.feed(page.read_text())
         assert parser.canonical[0] in locs
 
+    # Classify every local HTML page so the sitemap covers the whole intended
+    # public site, not just the new Insights pages. The legacy live demo is
+    # excluded until its currently missing public URL is repaired.
+    excluded = {
+        "calendar/index.html",  # deliberate noindex forwarding page
+        "google3cc18f801bf011fe.html",  # Search Console ownership file
+        "insightshub/index.html",  # noindex alias to the canonical hub
+        "stella-cordis-download.html",  # deliberate noindex download page
+        "trismegistus-amd-act-iii.html",  # canonical redirect to ACT II
+        "trismegistus-hermes-contest-landing/live.html",  # public 404
+    }
+    for page in ROOT.rglob("*.html"):
+        relative = page.relative_to(ROOT).as_posix()
+        route = "/" + relative
+        if route == "/index.html":
+            route = "/"
+        elif route.endswith("/index.html"):
+            route = route[: -len("index.html")]
+        url = "https://renaissancefieldlite.com" + route
+        assert (url in locs) == (relative not in excluded), relative
+
 
 def test_copy_avoids_unverified_claims_and_preserves_live_form() -> None:
     copy = " ".join(page.read_text().lower() for page in PAGES)
