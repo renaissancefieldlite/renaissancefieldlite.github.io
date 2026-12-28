@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 
@@ -24,6 +24,7 @@ class PageParser(HTMLParser):
         super().__init__()
         self.links: list[str] = []
         self.canonical: list[str] = []
+        self.refresh: list[str] = []
         self.h1_count = 0
         self.ids: set[str] = set()
         self.schema: list[dict] = []
@@ -37,6 +38,8 @@ class PageParser(HTMLParser):
             self.links.append(values["href"])
         if tag == "link" and values.get("rel") == "canonical":
             self.canonical.append(values.get("href") or "")
+        if tag == "meta" and (values.get("http-equiv") or "").lower() == "refresh":
+            self.refresh.append(values.get("content") or "")
         if tag == "h1":
             self.h1_count += 1
         if tag == "script" and values.get("type") == "application/ld+json":
@@ -100,6 +103,8 @@ def test_sitemap_lists_only_local_canonical_pages() -> None:
     tree = ElementTree.parse(ROOT / "sitemap.xml")
     locs = [node.text for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     assert len(locs) == len(set(locs))
+    assert "https://renaissancefieldlite.com/" in locs
+    assert "https://renaissancefieldlite.com/index.html" not in locs
     for url in locs:
         parsed = urlsplit(url or "")
         assert parsed.scheme == "https" and parsed.netloc == "renaissancefieldlite.com"
@@ -113,15 +118,14 @@ def test_sitemap_lists_only_local_canonical_pages() -> None:
         assert parser.canonical[0] in locs
 
     # Classify every local HTML page so the sitemap covers the whole intended
-    # public site, not just the new Insights pages. The legacy live demo is
-    # excluded until its currently missing public URL is repaired.
+    # public site, not just the new Insights pages.
     excluded = {
         "calendar/index.html",  # deliberate noindex forwarding page
         "google3cc18f801bf011fe.html",  # Search Console ownership file
         "insightshub/index.html",  # noindex alias to the canonical hub
         "stella-cordis-download.html",  # deliberate noindex download page
         "trismegistus-amd-act-iii.html",  # canonical redirect to ACT II
-        "trismegistus-hermes-contest-landing/live.html",  # public 404
+        "trismegistus-hermes-contest-landing/live.html",  # redirect to the demo section
     }
     for page in ROOT.rglob("*.html"):
         relative = page.relative_to(ROOT).as_posix()
@@ -132,6 +136,35 @@ def test_sitemap_lists_only_local_canonical_pages() -> None:
             route = route[: -len("index.html")]
         url = "https://renaissancefieldlite.com" + route
         assert (url in locs) == (relative not in excluded), relative
+
+
+def test_homepage_canonical_and_internal_links_prefer_root() -> None:
+    home = "https://renaissancefieldlite.com/"
+    for path in ROOT.rglob("*.html"):
+        page = PageParser()
+        page.feed(path.read_text())
+        if path == ROOT / "index.html":
+            assert page.canonical == [home]
+            assert not page.refresh
+        base = urljoin(home, path.relative_to(ROOT).as_posix())
+        for href in page.links:
+            if href.startswith("#"):
+                continue
+            target = urlsplit(urljoin(base, href))
+            if target.netloc == "renaissancefieldlite.com":
+                assert target.path != "/index.html", (path, href)
+
+
+def test_legacy_hermes_route_opens_the_existing_demo() -> None:
+    folder = ROOT / "trismegistus-hermes-contest-landing"
+    alias = PageParser()
+    alias.feed((folder / "live.html").read_text())
+    destination = PageParser()
+    destination.feed((folder / "index.html").read_text())
+    assert alias.canonical == ["https://renaissancefieldlite.com/trismegistus-hermes-contest-landing/"]
+    assert alias.refresh == ["0; url=./#contest-media"]
+    assert alias.links == ["./#contest-media"]
+    assert "contest-media" in destination.ids
 
 
 def test_copy_avoids_unverified_claims_and_preserves_live_form() -> None:
